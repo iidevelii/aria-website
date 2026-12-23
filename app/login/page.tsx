@@ -41,7 +41,7 @@ export default function Login() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', overflow: 'hidden', position: 'relative' }}>
       <div className="orb-1"></div>
       <div className="orb-2"></div>
       <div className="grid-bg"></div>
@@ -64,6 +64,11 @@ export default function Login() {
               <span>⚠️</span> {error}
             </div>
           )}
+
+          <a href="https://t.me/Develpay_bot" target="_blank" rel="noopener noreferrer" style={{ display: 'block', background: 'rgba(0,196,239,0.08)', border: '1px solid rgba(0,196,239,0.3)', borderRadius: '14px', padding: '16px', marginBottom: '24px', textDecoration: 'none', color: 'var(--text)' }}>
+            <div style={{ fontWeight: 800, fontSize: '15px', color: 'var(--cyan)', marginBottom: '6px' }}>{t('✈️ دخول من تلقرام', '✈️ Log in with Telegram')}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{t('أرسل ⁦/website⁩ لبوت @Develpay_bot ويعطيك رابط دخول مباشر بدون كلمة سر.', 'Send /website to @Develpay_bot to get a direct login link, no password needed.')}</div>
+          </a>
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
@@ -106,7 +111,7 @@ export default function Login() {
           <Link href="/activate" style={{ color: '#00c4ef', fontSize: '13px', textDecoration: 'none', fontWeight: 600 }}>
             🔑 {t('تفعيل برقم التحويل', 'Activate with transfer number')}
           </Link>
-          <Link href="/dashboard" style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{t('تصفح بدون تسجيل ←', 'Browse without signing in →')}</Link>
+          <Link href="/stats" style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{t('شوف نتائج البوت ←', 'See the bot results →')}</Link>
         </div>
       </div>
     </div>

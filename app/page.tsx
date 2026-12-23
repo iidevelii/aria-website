@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLang } from './ClientShell'
+import { isLiveEngine } from './lib/engines'
 import { API_ORIGIN as API } from './lib/api'
 import { BACKTEST_BASELINES } from './lib/backtestBaselines'
 import './landing-redesign.css'
@@ -35,6 +36,8 @@ export default function Home() {
       fetch(`${API}/signals?status=LOSS&limit=1000`).then(r => r.json()).catch(() => []),
     ]).then(([wins, losses]: [RawSignal[], RawSignal[]]) => {
       if (!Array.isArray(wins) || !Array.isArray(losses)) return
+      // المحركات الحية فقط؛ صفقات المحركات الموقوفة تظهر بصفحة /stats تحت "فترة التطوير"
+      wins = wins.filter(s => isLiveEngine(s.engine)); losses = losses.filter(s => isLiveEngine(s.engine))
       const all = [...wins, ...losses]
       if (!all.length) return
 
@@ -222,7 +225,7 @@ export default function Home() {
             )}</p>
             <div className="ctas">
               <Link className="btn btn-primary btn-lg" href="/register">{t('ابدأ 14 يوم مجاناً', 'Start 14 days free')}</Link>
-              <a className="btn btn-secondary btn-lg" href="#performance">{t('شوف الأداء الحي', 'See live performance')}</a>
+              <Link className="btn btn-secondary btn-lg" href="/stats">{t('شوف كل الصفقات', 'See every trade')}</Link>
             </div>
             <div className="proof">
               <div><b data-count={pairsCount || 0}>0</b><small>{t('زوج فيوتشر مراقَب', 'Futures pairs monitored')}</small></div>
@@ -357,7 +360,7 @@ export default function Home() {
       {/* ══ PRICING ══ */}
       <section className="section" id="pricing" style={{ background: 'var(--surface)' }}>
         <div className="container">
-          <div className="section-head rv"><div className="eyebrow">{t('الاشتراك', 'Pricing')}</div><h2 className="t-h1">{t('سعر واحد، كل شي مفتوح', 'One price, everything unlocked')}</h2></div>
+          <div className="section-head rv"><div className="eyebrow">{t('الاشتراك', 'Pricing')}</div><h2 className="t-h1">{t('كل الباقات، كل شي مفتوح', 'Every plan unlocks everything')}</h2></div>
           <div className="price-card rv">
             <div>
               <div className="p">$45 <small>/ {t('30 يوم', '30 days')}</small></div>
@@ -393,6 +396,7 @@ export default function Home() {
       <footer><div className="container">
         <span>© <span className="num">{new Date().getFullYear()}</span> DevelBot</span>
         <nav>
+          <Link href="/stats">{t('النتائج', 'Results')}</Link>
           <Link href="/features">{t('المميزات', 'Features')}</Link>
           <Link href="/about">{t('عن المنصة', 'About')}</Link>
           <Link href="/faq">{t('الأسئلة', 'FAQ')}</Link>

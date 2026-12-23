@@ -1,9 +1,10 @@
 'use client'
 import Link from 'next/link'
-import { useLang } from '../ClientShell'
+import { useLang, useAuth } from '../ClientShell'
 
 export default function Subscribe() {
   const { t } = useLang()
+  const { user } = useAuth()
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative' }}>
 
@@ -12,72 +13,42 @@ export default function Subscribe() {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <h1 style={{ fontSize: '36px', fontWeight: 900, marginBottom: '8px', color: 'var(--text)' }}>{t('الاشتراك الاحترافي', 'Pro Subscription')}</h1>
-          <p style={{ color: 'var(--muted)', fontSize: '15px' }}>{t('45 USDT · 30 يوم وصول كامل بدون قيود', '45 USDT · 30 days of full, unrestricted access')}</p>
+          <p style={{ color: 'var(--muted)', fontSize: '15px' }}>{t('أول 14 يوم مجاناً. كل الباقات تفتح كل المميزات.', 'First 14 days free. Every plan unlocks every feature.')}</p>
         </div>
 
-        {/* Pricing card */}
-        <div style={{
-          background: 'var(--surface-2)',
-          border: '1px solid rgba(0,196,239,0.2)',
-          borderRadius: '20px',
-          padding: '24px',
-          marginBottom: '20px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-        }}>
-          <div>
-            <div style={{ fontSize: '48px', fontWeight: 900, color: 'var(--text)' }}>$45</div>
-            <div style={{ color: 'var(--muted)', fontSize: '14px' }}>{t('لمدة 30 يوم كاملة', 'For a full 30 days')}</div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {[t('100 عملة متجددة', '100 rotating coins'), t('رافعة ديناميكية', 'Dynamic leverage'), 'Quality Score', t('إشعارات فورية', 'Instant notifications')].map((f, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--muted)' }}>
-                <span style={{ color: 'var(--cyan)' }}>✓</span> {f}
-              </div>
-            ))}
-          </div>
+        {/* Plans — نفس أسعار PLANS في subscription_bot.py */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '20px' }}>
+          {([
+            [45, t('شهر', '1 month')], [120, t('3 أشهر', '3 months')], [210, t('6 أشهر', '6 months')], [380, t('سنة', '1 year')],
+          ] as [number, string][]).map(([price, label]) => (
+            <div key={price} style={{ background: 'var(--surface-2)', border: '1px solid rgba(0,196,239,0.2)', borderRadius: '16px', padding: '20px', textAlign: 'center' }}>
+              <div style={{ fontSize: '30px', fontWeight: 900, color: 'var(--text)' }}>${price}</div>
+              <div style={{ color: 'var(--muted)', fontSize: '14px' }}>{label}</div>
+            </div>
+          ))}
         </div>
 
-        {/* Contact card */}
-        <div className="glass-card" style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '40px', marginBottom: '16px' }}>💬</div>
-          <h2 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '8px', color: 'var(--text)' }}>{t('للاشتراك تواصل معنا', 'Contact us to subscribe')}</h2>
-          <p style={{ color: 'var(--muted)', fontSize: '14px', lineHeight: 1.7, marginBottom: '28px' }}>
-            {t('راسلنا على تلقرام وسنفعّل اشتراكك خلال دقائق', 'Message us on Telegram and we\'ll activate your subscription within minutes')}
-          </p>
-
-          <a
-            href="https://t.me/devel_support"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '12px',
-              background: 'rgba(0,196,239,0.08)',
-              border: '1px solid rgba(0,196,239,0.3)',
-              color: 'var(--cyan)', textDecoration: 'none',
-              fontWeight: 700, fontSize: '17px',
-              padding: '16px 36px', borderRadius: '16px',
-              marginBottom: '20px',
-            }}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.7 8.02c-.12.55-.46.68-.93.43l-2.55-1.88-1.23 1.18c-.14.14-.25.25-.5.25l.18-2.56 4.6-4.16c.2-.18-.04-.28-.31-.1L7.5 15.04l-2.49-.78c-.54-.17-.55-.54.11-.8l9.72-3.75c.45-.17.84.1.7.79z" fill="currentColor"/>
-            </svg>
-            {t('تواصل مع', 'Contact')} @devel_support
+        {/* Steps */}
+        <div className="glass-card">
+          <h2 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '16px', color: 'var(--text)' }}>{t('كيف أشترك؟', 'How do I subscribe?')}</h2>
+          <ol style={{ paddingInlineStart: '20px', margin: '0 0 24px', color: 'var(--muted)', fontSize: '14px', lineHeight: 2.1 }}>
+            <li>{t('افتح @Develpay_bot في تلقرام واضغط Start.', 'Open @Develpay_bot on Telegram and press Start.')}</li>
+            <li>{t('أرسل /pay واختر الباقة.', 'Send /pay and choose a plan.')}</li>
+            <li>{t('حوّل USDT على شبكة TRC20 فقط للعنوان اللي يظهر لك. أي شبكة ثانية ما توصل.', 'Transfer USDT on the TRC20 network only, to the address shown. Other networks will not arrive.')}</li>
+            <li>{t('أرسل رقم التحويل (TXID) بنفس المحادثة.', 'Send the transfer number (TXID) in the same chat.')}</li>
+            <li>{t('يتفعل اشتراكك ويوصلك رابط قناة المشتركين.', 'Your subscription activates and you receive the subscriber channel link.')}</li>
+          </ol>
+          <a href="https://t.me/Develpay_bot" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: 'block', textAlign: 'center', padding: '14px' }}>
+            {t('اشترك من تلقرام ←', 'Subscribe on Telegram →')}
           </a>
-
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
-            <p style={{ color: 'var(--muted)', fontSize: '13px', lineHeight: 1.7 }}>
-              {t('سيردّ عليك الدعم في أقرب وقت ويرشدك لخطوات الدفع وتفعيل الاشتراك', 'Our support team will reply shortly and guide you through payment and activation')}
-            </p>
-          </div>
+          <p style={{ color: 'var(--muted)', fontSize: '13px', textAlign: 'center', marginTop: '16px' }}>
+            {t('واجهتك مشكلة؟', 'Having trouble?')}{' '}
+            <a href="https://t.me/devel_support" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan)' }}>@devel_support</a>
+          </p>
         </div>
 
         <p style={{ textAlign: 'center', marginTop: '24px' }}>
-          <Link href="/dashboard" style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{t('رجوع للداشبورد ←', '← Back to dashboard')}</Link>
+          <Link href={user ? '/dashboard' : '/'} style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{user ? t('رجوع للداشبورد ←', '← Back to dashboard') : t('رجوع للرئيسية ←', '← Back to home')}</Link>
         </p>
       </div>
     </div>

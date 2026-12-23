@@ -39,7 +39,7 @@ export default function Register() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', overflow: 'hidden', position: 'relative' }}>
       <div className="orb-1"></div>
       <div className="orb-2"></div>
       <div className="grid-bg"></div>
@@ -53,7 +53,7 @@ export default function Register() {
 
           <div className="badge" style={{ marginBottom: '20px' }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00ff88', display: 'inline-block' }}></span>
-            {t('30 يوم تجربة مجانية، بدون بطاقة', '30-day free trial, no card required')}
+            {t('14 يوم تجربة مجانية، بدون بطاقة', '14-day free trial, no card required')}
           </div>
 
           <h1 style={{ fontSize: 'var(--fs-h1)', fontWeight: 900, marginBottom: '8px' }}>{t('انشئ حسابك', 'Create your account')}</h1>
@@ -66,6 +66,11 @@ export default function Register() {
               <span>⚠️</span> {error}
             </div>
           )}
+
+          <a href="https://t.me/Develpay_bot" target="_blank" rel="noopener noreferrer" style={{ display: 'block', background: 'rgba(0,196,239,0.08)', border: '1px solid rgba(0,196,239,0.3)', borderRadius: '14px', padding: '16px', marginBottom: '24px', textDecoration: 'none', color: 'var(--text)' }}>
+            <div style={{ fontWeight: 800, fontSize: '15px', color: 'var(--cyan)', marginBottom: '6px' }}>{t('✈️ الأسهل: سجّل من تلقرام', '✈️ Easiest: sign up with Telegram')}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{t('افتح البوت واضغط Start، بعدها أرسل ⁦/website⁩ ويعطيك رابط دخول. حساب واحد للإشارات والدفع وربط بايننس.', 'Open the bot and press Start, then send /website to get a login link. One account for signals, payment and Binance.')}</div>
+          </a>
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
@@ -94,7 +99,7 @@ export default function Register() {
             {[
               { icon: '✓', text: t('كامل الاشارات', 'Full signals') },
               { icon: '✓', text: t('ربط التلقرام', 'Telegram integration') },
-              { icon: '✓', text: t('30 يوم مجاناً', '30 days free') },
+              { icon: '✓', text: t('14 يوم مجاناً', '14 days free') },
               { icon: '✓', text: t('بدون بطاقة', 'No card needed') },
             ].map((f, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--muted)' }}>
@@ -113,7 +118,7 @@ export default function Register() {
         </div>
 
         <p style={{ textAlign: 'center', marginTop: '24px' }}>
-          <Link href="/backtest-results" style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{t('شوف نتائج حقيقية بدون تسجيل ←', 'See real results without signing up →')}</Link>
+          <Link href="/stats" style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{t('شوف نتائج حقيقية بدون تسجيل ←', 'See real results without signing up →')}</Link>
         </p>
       </div>
     </div>

@@ -1,11 +1,15 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useLang } from '../ClientShell'
+import { useLang, useAuth } from '../ClientShell'
 import { API_ORIGIN } from '../lib/api'
+import { isLiveEngine } from '../lib/engines'
 
 export default function Stats() {
   const { t, lang } = useLang()
+  const { user } = useAuth()
+  const [period, setPeriod] = useState<'LIVE' | 'DEV'>('LIVE')
+  const [market, setMarket] = useState<'ALL' | 'SPOT' | 'FUTURES'>('ALL')
   const [signals, setSignals] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
@@ -24,7 +28,8 @@ export default function Stats() {
 
   // تجميع الصفقات حسب الشهر
   const months: Record<string, any[]> = {}
-  signals.forEach(s => {
+  const hasDev = signals.some(s => !isLiveEngine(s.engine))
+  signals.filter(s => isLiveEngine(s.engine) === (period === 'LIVE') && (market === 'ALL' || (s.market || 'FUTURES') === market)).forEach(s => {
     const date = new Date(s.created_at)
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
     if (!months[key]) months[key] = []
@@ -32,7 +37,7 @@ export default function Stats() {
   })
 
   const monthKeys = Object.keys(months).sort().reverse()
-  const currentMonth = activeMonth || monthKeys[0] || ''
+  const currentMonth = (months[activeMonth] ? activeMonth : monthKeys[0]) || ''
   const currentSignals = months[currentMonth] || []
 
   const wins = currentSignals.filter(s => s.status === 'WIN')
@@ -55,6 +60,7 @@ export default function Stats() {
   }
 
   const monthName = (key: string) => {
+    if (!key) return ''
     const [year, month] = key.split('-')
     const namesAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
     const namesEn = ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -83,9 +89,24 @@ export default function Stats() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
           <div>
             <h1 style={{ fontSize: '28px', fontWeight: 900, marginBottom: '4px' }}>{t('📊 إحصائيات الصفقات', '📊 Trade Statistics')}</h1>
-            <p style={{ color: 'var(--muted)', fontSize: '14px' }}>{t('سجل كامل لجميع الصفقات', 'A complete record of all trades')}</p>
+            <p style={{ color: 'var(--muted)', fontSize: '14px' }}>{period === 'LIVE'
+              ? t('صفقات البوت الحالي، الرابحة والخاسرة. نسبة الفيوتشر محسوبة بالرافعة. لغير المشتركين تظهر الصفقة بعد 24 ساعة من إغلاقها.', 'Trades from the current bot, wins and losses. Futures percentages include leverage. Non-subscribers see a trade 24 hours after it closes.')
+              : t('صفقات استراتيجيات قديمة موقوفة من فترة تطوير البوت.', 'Trades from retired strategies during the development period.')}</p>
           </div>
-          <Link href="/dashboard" style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none', padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>{t('← الداشبورد', '← Dashboard')}</Link>
+          <Link href={user ? '/dashboard' : '/'} style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none', padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>{user ? t('← الداشبورد', '← Dashboard') : t('← الرئيسية', '← Home')}</Link>
+        </div>
+
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+          {([
+            ['ALL', t('الكل', 'All')], ['FUTURES', t('🔵 فيوتشر', '🔵 Futures')], ['SPOT', t('🟡 سبوت', '🟡 Spot')],
+          ] as [typeof market, string][]).map(([key, label]) => (
+            <button key={key} onClick={() => setMarket(key)} style={{ padding: '8px 18px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', border: `1px solid ${market === key ? 'var(--cyan)' : 'var(--border)'}`, background: 'var(--surface-2)', color: market === key ? 'var(--cyan)' : 'var(--muted)' }}>{label}</button>
+          ))}
+          {hasDev && (
+            <button onClick={() => setPeriod(period === 'LIVE' ? 'DEV' : 'LIVE')} style={{ padding: '8px 18px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', border: '1px dashed var(--border)', background: 'transparent', color: 'var(--muted)' }}>
+              {period === 'LIVE' ? t('نتائج فترة التطوير', 'Development-period results') : t('← البوت الحالي', '← Current bot')}
+            </button>
+          )}
         </div>
 
         {/* Months Tabs */}

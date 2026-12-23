@@ -23,7 +23,7 @@ type LangCtx = { lang: 'ar' | 'en'; setLang: (l: 'ar' | 'en') => void; t: (ar: s
 const LanguageContext = createContext<LangCtx>({ lang: 'ar', setLang: () => {}, t: (ar) => ar })
 export const useLang = () => useContext(LanguageContext)
 
-const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/auth/tg', '/backtest-results', '/academy', '/features', '/faq', '/about', '/contact', '/privacy', '/terms', '/risk-disclaimer']
+const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/auth/tg', '/backtest-results', '/academy', '/features', '/faq', '/about', '/contact', '/privacy', '/terms', '/risk-disclaimer', '/stats', '/subscribe', '/binance-guide']
 // صفحات "standalone" — تُفتح كنافذة منبثقة مستقلة (window.open) وعندها هيدر خاص فيها،
 // فما نبي القائمة الجانبية/التيكر/الهيدر العام يتكرر فوقها
 const STANDALONE = ['/chart']

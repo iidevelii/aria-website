@@ -618,7 +618,7 @@ export default function Dashboard() {
         <div style={{ background: 'linear-gradient(135deg, rgba(0,196,239,0.06), rgba(107,31,255,0.06))', borderBottom: '1px solid rgba(0,196,239,0.12)', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <span style={{ fontWeight: 700, fontSize: '14px' }}>{t('تبي الاشارات تجيك فوراً على التلقرام؟', 'Want signals delivered instantly on Telegram?')} </span>
-            <span style={{ color: 'var(--muted)', fontSize: '13px' }}>{t('سجّل مجاناً وابدأ 30 يوم تجربة', 'Sign up free and start a 30-day trial')}</span>
+            <span style={{ color: 'var(--muted)', fontSize: '13px' }}>{t('سجّل مجاناً وابدأ 14 يوم تجربة', 'Sign up free and start a 14-day trial')}</span>
           </div>
           <Link href="/register" className="btn-primary" style={{ padding: '10px 20px', fontSize: '13px' }}>{t('ابدأ مجاناً ←', 'Start free →')}</Link>
         </div>
@@ -884,7 +884,7 @@ export default function Dashboard() {
               {!user && (
                 <div style={{ background: 'linear-gradient(135deg, rgba(0,196,239,0.06), rgba(107,31,255,0.06))', border: '1px solid rgba(0,196,239,0.15)', borderRadius: '18px', padding: '24px', textAlign: 'center' }}>
                   <div style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px' }}>{t('تبي الاشارات على تلقرامك؟', 'Want signals on your Telegram?')}</div>
-                  <div style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '20px' }}>{t('سجّل مجاناً وابدأ 30 يوم تجربة', 'Sign up free and start a 30-day trial')}</div>
+                  <div style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '20px' }}>{t('سجّل مجاناً وابدأ 14 يوم تجربة', 'Sign up free and start a 14-day trial')}</div>
                   <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
                     <Link href="/register" className="btn-primary">{t('سجّل مجاناً', 'Sign up free')}</Link>
                     <Link href="/login" className="btn-secondary">{t('دخول', 'Login')}</Link>
