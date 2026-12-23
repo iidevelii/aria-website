@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import PayForm from './PayForm'
 import { useLang, useAuth } from '../ClientShell'
 
 export default function Subscribe() {
@@ -16,6 +17,7 @@ export default function Subscribe() {
           <p style={{ color: 'var(--muted)', fontSize: '15px' }}>{t('أول 14 يوم مجاناً. كل الباقات تفتح كل المميزات.', 'First 14 days free. Every plan unlocks every feature.')}</p>
         </div>
 
+        {user ? <PayForm /> : (<>
         {/* Plans — نفس أسعار PLANS في subscription_bot.py */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '20px' }}>
           {([
@@ -32,20 +34,21 @@ export default function Subscribe() {
         <div className="glass-card">
           <h2 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '16px', color: 'var(--text)' }}>{t('كيف أشترك؟', 'How do I subscribe?')}</h2>
           <ol style={{ paddingInlineStart: '20px', margin: '0 0 24px', color: 'var(--muted)', fontSize: '14px', lineHeight: 2.1 }}>
-            <li>{t('افتح @Develpay_bot في تلقرام واضغط Start.', 'Open @Develpay_bot on Telegram and press Start.')}</li>
-            <li>{t('أرسل /pay واختر الباقة.', 'Send /pay and choose a plan.')}</li>
-            <li>{t('حوّل USDT على شبكة TRC20 فقط للعنوان اللي يظهر لك. أي شبكة ثانية ما توصل.', 'Transfer USDT on the TRC20 network only, to the address shown. Other networks will not arrive.')}</li>
-            <li>{t('أرسل رقم التحويل (TXID) بنفس المحادثة.', 'Send the transfer number (TXID) in the same chat.')}</li>
-            <li>{t('يتفعل اشتراكك ويوصلك رابط قناة المشتركين.', 'Your subscription activates and you receive the subscriber channel link.')}</li>
+            <li>{t('سجّل حسابك هنا، وتبدأ معك 14 يوم مجاناً.', 'Create your account here and start 14 free days.')}</li>
+            <li>{t('اربط تلقرام من لوحة التحكم.', 'Link Telegram from the dashboard.')}</li>
+            <li>{t('اختر الباقة وحوّل USDT على شبكة TRC20 فقط.', 'Choose a plan and transfer USDT on the TRC20 network only.')}</li>
+            <li>{t('الصق رقم التحويل، ويتفعل اشتراكك ويطلع لك رابط قناة المشتركين.', 'Paste the transfer number. Your subscription activates and you get the subscriber channel link.')}</li>
           </ol>
-          <a href="https://t.me/Develpay_bot" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: 'block', textAlign: 'center', padding: '14px' }}>
-            {t('اشترك من تلقرام ←', 'Subscribe on Telegram →')}
-          </a>
+          <Link href="/register" className="btn-primary" style={{ display: 'flex', justifyContent: 'center', padding: '14px' }}>
+            {t('سجّل وابدأ مجاناً ←', 'Sign up and start free →')}
+          </Link>
+          <p style={{ textAlign: 'center', marginTop: '14px', fontSize: '14px' }}><Link href="/login" style={{ color: 'var(--cyan)' }}>{t('عندي حساب، دخول', 'I have an account, log in')}</Link></p>
           <p style={{ color: 'var(--muted)', fontSize: '13px', textAlign: 'center', marginTop: '16px' }}>
             {t('واجهتك مشكلة؟', 'Having trouble?')}{' '}
             <a href="https://t.me/devel_support" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan)' }}>@devel_support</a>
           </p>
         </div>
+        </>)}
 
         <p style={{ textAlign: 'center', marginTop: '24px' }}>
           <Link href={user ? '/dashboard' : '/'} style={{ color: 'var(--muted)', fontSize: '13px', textDecoration: 'none' }}>{user ? t('رجوع للداشبورد ←', '← Back to dashboard') : t('رجوع للرئيسية ←', '← Back to home')}</Link>

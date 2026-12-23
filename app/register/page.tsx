@@ -67,11 +67,6 @@ export default function Register() {
             </div>
           )}
 
-          <a href="https://t.me/Develpay_bot" target="_blank" rel="noopener noreferrer" style={{ display: 'block', background: 'rgba(0,196,239,0.08)', border: '1px solid rgba(0,196,239,0.3)', borderRadius: '14px', padding: '16px', marginBottom: '24px', textDecoration: 'none', color: 'var(--text)' }}>
-            <div style={{ fontWeight: 800, fontSize: '15px', color: 'var(--cyan)', marginBottom: '6px' }}>{t('✈️ الأسهل: سجّل من تلقرام', '✈️ Easiest: sign up with Telegram')}</div>
-            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{t('افتح البوت واضغط Start، بعدها أرسل ⁦/website⁩ ويعطيك رابط دخول. حساب واحد للإشارات والدفع وربط بايننس.', 'Open the bot and press Start, then send /website to get a login link. One account for signals, payment and Binance.')}</div>
-          </a>
-
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
               <label className="label">{t('الايميل', 'Email')}</label>
@@ -109,6 +104,7 @@ export default function Register() {
             ))}
           </div>
 
+          <p style={{ marginTop: '20px', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>{t('بدأت من بوت تلقرام قبل؟ لا تسوي حساب جديد، أرسل ⁦/website⁩ للبوت وادخل بنفس حسابك.', 'Already started in the Telegram bot? Do not create a new account. Send /website to the bot and log in with the same one.')}</p>
           <div style={{ marginTop: '24px', textAlign: 'center' }}>
             <p style={{ color: 'var(--muted)', fontSize: '14px' }}>
               {t('عندك حساب؟', 'Already have an account?')}{' '}

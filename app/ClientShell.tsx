@@ -10,6 +10,7 @@ import { API_ORIGIN as API } from './lib/api'
 export type User = {
   id: number; email: string; username: string; telegram_id: string | null
   is_active: boolean; days_left: number; subscription_end: string | null
+  is_paid?: boolean; has_password?: boolean
   is_admin: boolean; notify_prefs: Record<string, boolean>; personal_blacklist: string[]
 }
 type AuthCtx = { user: User | null; loading: boolean; refresh: () => void }

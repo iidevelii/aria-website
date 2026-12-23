@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { useLang } from '../ClientShell'
 import { API_ORIGIN as API } from '../lib/api'
 
-type UserData = {
+type UserData = { has_password?: boolean;
   id: number; email: string; username: string; telegram_id: string | null
   notify_prefs: { signals: boolean; futures: boolean; spot: boolean }
   personal_blacklist: string[]
@@ -35,6 +35,40 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
         }} />
       </span>
     </label>
+  )
+}
+
+function SetPassword() {
+  // حساب بدأ من تلقرام: يضيف إيميل وكلمة سر عشان يدخل الموقع مباشرة بدون /website
+  const { t } = useLang()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [msg, setMsg] = useState('')
+  const [done, setDone] = useState(false)
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setMsg('')
+    try {
+      const r = await fetch(`${API}/auth/set-password`, {
+        method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password }),
+      })
+      const d = await r.json().catch(() => null)
+      if (r.ok) setDone(true)
+      else setMsg(typeof d?.detail === 'string' ? d.detail : t('ما انحفظ، حاول مرة ثانية', 'Not saved, try again'))
+    } catch { setMsg(t('تعذّر الاتصال بالخادم', 'Could not reach the server')) }
+  }
+  return (
+    <Card title={`🔑 ${t('دخول بالإيميل', 'Email login')}`}>
+      {done ? <div style={{ color: 'var(--green)', fontSize: '13px' }}>{t('انحفظ. تقدر تدخل بالإيميل وكلمة السر.', 'Saved. You can now log in with your email and password.')}</div> : (
+        <form onSubmit={submit} style={{ display: 'grid', gap: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>{t('أضف إيميل وكلمة سر عشان تدخل الموقع بدون رابط من البوت.', 'Add an email and password to log in without a link from the bot.')}</p>
+          <input className="input" type="email" required aria-label={t('الإيميل', 'Email')} placeholder="you@email.com" value={email} onChange={e => setEmail(e.target.value)} />
+          <input className="input" type="password" required minLength={8} autoComplete="new-password" aria-label={t('كلمة السر', 'Password')} placeholder={t('كلمة السر، 8 أحرف أو أكثر', 'Password, 8+ characters')} value={password} onChange={e => setPassword(e.target.value)} />
+          {msg && <div role="alert" style={{ color: 'var(--red)', fontSize: '13px' }}>{msg}</div>}
+          <button className="btn-primary" style={{ justifyContent: 'center' }}>{t('حفظ', 'Save')}</button>
+        </form>
+      )}
+    </Card>
   )
 }
 
@@ -169,6 +203,8 @@ export default function SettingsPage() {
             </div>
           )}
         </Card>
+
+        {user.has_password === false && <SetPassword />}
 
         {/* ── تفضيلات الإشارات ── */}
         <Card title={`🔔 ${t('تفضيلات الإشارات', 'Signal Preferences')}`}>

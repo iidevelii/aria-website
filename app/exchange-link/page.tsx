@@ -457,8 +457,8 @@ export default function ExchangeLinkPage() {
 
                       {s.risk_mode === 'PERCENT' && (
                         <RiskSlider
-                          label={t('نسبة المخاطرة (فيوتشر)', 'Futures risk %')}
-                          hint={t('نسبة من محفظتك تُخاطر بها في كل صفقة فيوتشر.', 'Share of your wallet risked on each futures trade.')}
+                          label={t('نسبة الدخول (فيوتشر)', 'Futures size %')}
+                          hint={t('نسبة من رصيدك المتاح تدخل بها كل صفقة فيوتشر.', 'Share of your available balance used for each futures trade.')}
                           value={num(s.risk_pct_futures, num(s.risk_pct_per_trade, 1))}
                           onCommit={(v) => updateSettings(key, { risk_pct_futures: v })}
                         />
@@ -467,8 +467,8 @@ export default function ExchangeLinkPage() {
                       <GroupTitle>{t('إعدادات السبوت', 'Spot settings')}</GroupTitle>
                       {s.risk_mode === 'PERCENT' ? (
                         <RiskSlider
-                          label={t('نسبة المخاطرة (سبوت)', 'Spot risk %')}
-                          hint={t('نسبة من محفظتك تُخاطر بها في كل صفقة سبوت.', 'Share of your wallet risked on each spot trade.')}
+                          label={t('نسبة الدخول (سبوت)', 'Spot size %')}
+                          hint={t('نسبة من رصيدك المتاح تدخل بها كل صفقة سبوت.', 'Share of your available balance used for each spot trade.')}
                           value={num(s.risk_pct_spot, num(s.risk_pct_per_trade, 1))}
                           onCommit={(v) => updateSettings(key, { risk_pct_spot: v })}
                         />
