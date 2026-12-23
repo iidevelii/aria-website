@@ -13,9 +13,9 @@ import type { NextConfig } from "next";
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob:",
-  "font-src 'self' data:",
+  "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://api.devel-bot.space https://api.binance.com https://fapi.binance.com https://api.bybit.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com",
   "frame-ancestors 'none'",
   "object-src 'none'",

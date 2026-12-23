@@ -88,7 +88,7 @@ export default function ActivatePage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '24px',
-      position: 'relative',
+      overflow: 'hidden', position: 'relative',
     }}>
       <div className="orb-1"></div>
       <div className="orb-2"></div>
