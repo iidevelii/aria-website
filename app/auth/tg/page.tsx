@@ -46,7 +46,7 @@ export default function TgAuthPage() {
       <div className="orb-1"></div>
       <div className="orb-2"></div>
       <div className="grid-bg"></div>
-      <img src="/logo.png" alt="DevelBot" style={{ height: 72, width: 'auto', borderRadius: 14, background: '#fff', padding: 8, position: 'relative', zIndex: 1, marginBottom: 8 }}/>
+      <img src="/logo-full.png" alt="DevelBot" style={{ height: '120px', width: 'auto', borderRadius: '24px', position: 'relative', zIndex: 1, marginBottom: 8 }}/>
       {status === 'loading' ? (
         <>
           <div style={{

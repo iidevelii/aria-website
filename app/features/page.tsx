@@ -41,24 +41,6 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    id: 'strategy', group: 'site', icon: '⚙️', color: '#7c3aed', href: '/strategy-builder',
-    title: ['منشئ الاستراتيجيات', 'Strategy Builder'],
-    short: ['تبني شروطك الخاصة وتفحص بيها كل السوق.', 'Build your own conditions and scan the whole market with them.'],
-    long: [
-      'بدل ما تعتمد بس على استراتيجيات البوت الجاهزة، تقدر تبني شروطك أنت: مثلاً "RSI أقل من 30 و Supertrend صاعد"، وتربطها بـ AND (كل الشروط لازم تتحقق) أو OR (شرط واحد يكفي). تضغط "ابدأ المسح" ويفحص لك كل العملات ويطلع لك اللي تطابق شروطك.',
-      'Instead of relying only on the bot\'s built-in strategies, you can build your own conditions — e.g. "RSI under 30 AND Supertrend is up" — combined with AND (all conditions must match) or OR (one is enough). Click "Start Scan" and it checks every coin against your rules.',
-    ],
-  },
-  {
-    id: 'paper', group: 'site', icon: '💼', color: '#00c4ef', href: '/paper-trading',
-    title: ['محفظة تجريبية', 'Paper Trading'],
-    short: ['تتمرّن بفلوس وهمية قبل ما تخاطر بفلوسك الحقيقية.', 'Practice with virtual money before risking real funds.'],
-    long: [
-      'محفظة محاكاة برصيد افتراضي — تفتح صفقات LONG/SHORT برافعة وحجم تختاره، والأسعار تتحدث كل 15 ثانية بالضبط زي السوق الحقيقي، والصفقات تُغلق تلقائياً عند الهدف أو الوقف. الفكرة إنك تفهم كيف تتصرف الإشارات قبل ما تدخل بفلوس حقيقية.',
-      'A simulated portfolio with a virtual balance — open LONG/SHORT trades with your chosen leverage and size, prices update every 15 seconds just like the real market, and trades close automatically at target or stop. The point is to understand how signals behave before committing real money.',
-    ],
-  },
-  {
     id: 'tracker', group: 'site', icon: '🔔', color: '#f59e0b', href: '/coin-tracker',
     title: ['تتبع العملات', 'Coin Tracker'],
     short: ['تنبيه شخصي لما عملة توصل سعر معين.', 'A personal alert when a coin hits a price you set.'],
@@ -74,15 +56,6 @@ const FEATURES: Feature[] = [
     long: [
       'مساعد ذكاء اصطناعي مبني خصيصاً يعرف تفاصيل استراتيجيات البوت (نسب النجاح، المؤشرات المستخدمة). تسأله "ليش هذي الإشارة طلعت؟" أو "وش يعني RSI؟" ويشرحلك بالعربي بشكل مبسّط، مع تذكير دائم إنه تحليل تعليمي مو نصيحة مالية.',
       'A purpose-built AI assistant that knows the bot\'s strategy details (win rates, indicators used). Ask it "why did this signal appear?" or "what does RSI mean?" and it explains simply, always reminding you this is educational analysis, not financial advice.',
-    ],
-  },
-  {
-    id: 'backtest', group: 'site', icon: '📊', color: '#22d06e', href: '/backtest-results',
-    title: ['نتائج الباك تست', 'Backtest Results'],
-    short: ['شفافية كاملة: أداء كل عملة قبل ما تثق فيها.', 'Full transparency: every coin\'s track record before you trust it.'],
-    long: [
-      'باك تست (Backtest) يعني تشغيل الاستراتيجية على بيانات سعرية حقيقية من الماضي عشان نشوف كانت راح تربح أو تخسر لو طبقناها فعلاً. هذي الصفحة تعرض نتيجة كل عملة على حدة (مو رقم واحد عام)، والعملات الضعيفة تُستبعد تلقائياً من الإشارات الحية.',
-      'Backtesting means running the strategy on real historical price data to see whether it would have won or lost if actually applied. This page shows results per individual coin (not one vague overall number), and weak coins get automatically excluded from live signals.',
     ],
   },
   {
@@ -103,7 +76,7 @@ const TG_COMMANDS: { cmd: string; desc: [string, string] }[] = [
   { cmd: '/verify',   desc: ['تأكيد عملية دفع أرسلتها.', 'Confirm a payment you\'ve sent.'] },
   { cmd: '/settings', desc: ['تخصيص تفضيلات الإشعارات (Spot/Futures/إيقاف مؤقت).', 'Customize notification preferences (Spot/Futures/pause).'] },
   { cmd: '/patterns', desc: ['إدارة تنبيهات الأنماط الفنية المخصصة.', 'Manage custom chart-pattern alerts.'] },
-  { cmd: '/alerts',   desc: ['إدارة تنبيهات المؤشرات المخصصة (من منشئ الاستراتيجيات).', 'Manage custom indicator alerts (from the Strategy Builder).'] },
+  { cmd: '/alerts',   desc: ['إدارة تنبيهات المؤشرات المخصصة.', 'Manage custom indicator alerts.'] },
   { cmd: '/language', desc: ['التبديل بين العربي والإنجليزي.', 'Switch between Arabic and English.'] },
   { cmd: '/website',  desc: ['رابط سريع لموقع وداشبورد DevelBot.', 'A quick link to the DevelBot website and dashboard.'] },
   { cmd: '/help',     desc: ['قائمة بكل الأوامر المتاحة.', 'A list of every available command.'] },
@@ -262,8 +235,8 @@ export default function FeaturesPage() {
 
         <TgRow id="tg-indicator" title={['🎯 تنبيه استراتيجية مخصصة', '🎯 Custom strategy alert']} reverse
           desc={[
-            'الشروط اللي تبنيها بمنشئ الاستراتيجيات (الموقع) تشتغل بالخلفية على تلقرام كمان. لما أي عملة تطابق شروطك، توصلك رسالة فيها كل قيم المؤشرات وقت التحقق — بدون ما تحتاج تفتح الموقع وتتابع بنفسك.',
-            'The conditions you build in the Strategy Builder (website) also run in the background on Telegram. When any coin matches your rules, you get a message with every indicator value at the moment it matched — no need to keep the website open and watch it yourself.',
+            'الشروط اللي تحددها من أمر /alerts في البوت تشتغل بالخلفية على تلقرام. لما أي عملة تطابق شروطك، توصلك رسالة فيها كل قيم المؤشرات وقت التحقق — بدون ما تحتاج تفتح الموقع وتتابع بنفسك.',
+            'The conditions you set with /alerts in the bot run in the background on Telegram. When any coin matches your rules, you get a message with every indicator value at the moment it matched — no need to keep the website open and watch it yourself.',
           ]}>
           <TgScreen>
             <TgBubble time="16:50">

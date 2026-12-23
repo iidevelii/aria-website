@@ -580,7 +580,7 @@ export default function Dashboard() {
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center' }}>
-        <img src="/logo.png" alt="DevelBot" style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#fff', padding: '6px', margin: '0 auto 16px', display: 'block' }}/>
+        <img src="/logo-mark.png" alt="DevelBot" style={{ width: '48px', height: '48px', borderRadius: '14px', margin: '0 auto 16px', display: 'block' }}/>
         <div style={{ color: '#00c4ef', fontWeight: 700, fontSize: '16px' }}>{t('جاري التحميل...', 'Loading...')}</div>
       </div>
     </div>

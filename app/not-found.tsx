@@ -12,7 +12,7 @@ export default function NotFound() {
 
       <div style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
         <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', marginBottom: '32px' }}>
-          <img src="/logo.png" alt="DevelBot" style={{ height: '80px', width: 'auto', borderRadius: '14px', background: '#fff', padding: '8px' }}/>
+          <img src="/logo-full.png" alt="DevelBot" style={{ height: '120px', width: 'auto', borderRadius: '24px' }}/>
         </Link>
         <div style={{ fontSize: 'var(--fs-display)', fontWeight: 900, color: 'var(--cyan)', lineHeight: 1 }}>404</div>
         <h1 style={{ fontSize: 'var(--fs-h2)', fontWeight: 900, margin: '16px 0 8px' }}>{t('الصفحة غير موجودة', 'Page not found')}</h1>

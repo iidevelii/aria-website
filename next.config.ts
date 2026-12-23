@@ -24,6 +24,14 @@ const CSP = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
+  // صفحات محذوفة بطلب المالك 2026-12-24 -- الروابط القديمة تتحول بدل 404
+  async redirects() {
+    return [
+      { source: '/backtest-results', destination: '/stats', permanent: false },
+      { source: '/strategy-builder', destination: '/dashboard', permanent: false },
+      { source: '/paper-trading', destination: '/dashboard', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {

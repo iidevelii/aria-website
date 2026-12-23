@@ -44,8 +44,8 @@ export default function PrivacyPage() {
 
         <Section title={t('٤. التخزين المحلي (Local Storage)', '4. Local storage')}>
           {t(
-            'نستخدم التخزين المحلي بمتصفحك لحفظ رمز الدخول (Token) وبعض الإعدادات مثل المحفظة التجريبية واستراتيجياتك المحفوظة وتنبيهات الأسعار. هذه البيانات تبقى على جهازك ولا تُرسل لسيرفراتنا إلا عند الحاجة الفعلية (مثل جلب بيانات حسابك).',
-            'We use your browser\'s local storage to save your login token and certain settings such as the paper-trading portfolio, saved strategies, and price alerts. This data stays on your device and is only sent to our servers when actually needed (such as fetching your account data).'
+            'نستخدم التخزين المحلي بمتصفحك لحفظ رمز الدخول (Token) وبعض الإعدادات مثل المظهر واللغة وتنبيهات الأسعار. هذه البيانات تبقى على جهازك ولا تُرسل لسيرفراتنا إلا عند الحاجة الفعلية (مثل جلب بيانات حسابك).',
+            'We use your browser\'s local storage to save your login token and certain settings such as theme, language, and price alerts. This data stays on your device and is only sent to our servers when actually needed (such as fetching your account data).'
           )}
         </Section>
 

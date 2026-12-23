@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLang } from './ClientShell'
-import { isLiveEngine } from './lib/engines'
+import { isLiveTrade } from './lib/engines'
 import { API_ORIGIN as API } from './lib/api'
 import { BACKTEST_BASELINES } from './lib/backtestBaselines'
 import './landing-redesign.css'
@@ -10,7 +10,7 @@ import './landing-redesign.css'
 // شكل صف Signal الحقيقي من main.py (الحقول المستخدمة هنا بس) -- /signals
 // عام بلا تسجيل دخول (صفقات مغلقة أقدم من 24 ساعة، نفس سياسة الشفافية
 // التسويقية المستخدمة بكل الموقع)، عكس /v1/performance اللي يحتاج تسجيل دخول.
-type RawSignal = { status: 'WIN' | 'LOSS'; engine: string | null; market: 'SPOT' | 'FUTURES' }
+type RawSignal = { status: 'WIN' | 'LOSS'; engine: string | null; market: 'SPOT' | 'FUTURES'; strategy?: string | null }
 
 type EngineStat = { live: number; n: number }
 type Kpis = { closed: number; winRate: number; winLossRatio: number; profitFactor: number }
@@ -36,8 +36,8 @@ export default function Home() {
       fetch(`${API}/signals?status=LOSS&limit=1000`).then(r => r.json()).catch(() => []),
     ]).then(([wins, losses]: [RawSignal[], RawSignal[]]) => {
       if (!Array.isArray(wins) || !Array.isArray(losses)) return
-      // المحركات الحية فقط؛ صفقات المحركات الموقوفة تظهر بصفحة /stats تحت "فترة التطوير"
-      wins = wins.filter(s => isLiveEngine(s.engine)); losses = losses.filter(s => isLiveEngine(s.engine))
+      // الاستراتيجيات المفعّلة فقط؛ الموقوفة تظهر بصفحة /stats تحت "فترة التطوير"
+      wins = wins.filter(isLiveTrade); losses = losses.filter(isLiveTrade)
       const all = [...wins, ...losses]
       if (!all.length) return
 
@@ -187,8 +187,8 @@ export default function Home() {
       <header className="nav">
         <div className="container">
           <Link className="brand" href="/">
-            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#00c4ef" /><path d="M8 18l4-6 3 4 5-8" fill="none" stroke="#041018" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            DevelBot
+            <img src="/logo-mark.png" alt="" width={36} height={36} style={{ borderRadius: 9, display: 'block' }} />
+            Devel Bot
           </Link>
           <nav className="links">
             <a href="#how">{t('كيف يشتغل', 'How it works')}</a>
@@ -220,8 +220,8 @@ export default function Home() {
               <span className="l"><span>{t('بما فيها الخسائر.', 'including the losses.')}</span></span>
             </h1>
             <p className="lead">{t(
-              'DevelBot يفحص مئات أزواج Binance في الفيوتشر والسبوت بثلاث استراتيجيات مُختبرة، ويرسل لك الدخول والهدف والوقف مع الشارت خلال ثوانٍ. ولو تبي، ينفّذ الصفقة على حسابك بنفسه.',
-              'DevelBot scans hundreds of Binance futures and spot pairs with three tested strategies, and sends you entry, target, and stop with a chart in seconds. If you want, it can execute the trade on your own account.'
+              'DevelBot يفحص مئات أزواج Binance في الفيوتشر والسبوت بأربع استراتيجيات مُختبرة، ويرسل لك الدخول والهدف والوقف مع الشارت خلال ثوانٍ. ولو تبي، ينفّذ الصفقة على حسابك بنفسه.',
+              'DevelBot scans hundreds of Binance futures and spot pairs with four tested strategies, and sends you entry, target, and stop with a chart in seconds. If you want, it can execute the trade on your own account.'
             )}</p>
             <div className="ctas">
               <Link className="btn btn-primary btn-lg" href="/register">{t('ابدأ 14 يوم مجاناً', 'Start 14 days free')}</Link>
@@ -229,7 +229,7 @@ export default function Home() {
             </div>
             <div className="proof">
               <div><b data-count={pairsCount || 0}>0</b><small>{t('زوج فيوتشر مراقَب', 'Futures pairs monitored')}</small></div>
-              <div><b>3</b><small>{t('استراتيجيات مُختبرة', 'Tested strategies')}</small></div>
+              <div><b>4</b><small>{t('استراتيجيات مُختبرة', 'Tested strategies')}</small></div>
               <div><b data-text="24/7">24/7</b><small>{t('فحص بدون توقف', 'Non-stop scanning')}</small></div>
             </div>
           </div>
@@ -287,7 +287,7 @@ export default function Home() {
       {/* ══ STRATEGIES ══ */}
       <section className="section" id="strategies" style={{ background: 'var(--surface)' }}>
         <div className="container">
-          <div className="section-head rv"><div className="eyebrow">{t('الاستراتيجيات', 'Strategies')}</div><h2 className="t-h1">{t('ثلاث استراتيجيات، لكل وحدة لون وشروطها', 'Three strategies, each with its own color and conditions')}</h2><p>{t('تعرف من لون الشارة أي استراتيجية ولّدت الإشارة، وتقدر تتابع أداء كل وحدة لحالها.', "The badge color tells you which strategy generated the signal, and you can track each one's performance separately.")}</p></div>
+          <div className="section-head rv"><div className="eyebrow">{t('الاستراتيجيات', 'Strategies')}</div><h2 className="t-h1">{t('استراتيجياتنا الأساسية، لكل وحدة لون وشروطها', 'Our main strategies, each with its own color and conditions')}</h2><p>{t('تعرف من لون الشارة أي استراتيجية ولّدت الإشارة، وتقدر تتابع أداء كل وحدة لحالها.', "The badge color tells you which strategy generated the signal, and you can track each one's performance separately.")}</p></div>
           <div className="grid grid-3">
             <div className="card card-hover strat rv"><span className="badge" data-strategy="SMC_MTF">SMC_MTF</span><div className="mini"><svg viewBox="0 0 200 60"><path d="M0 40 L30 36 L50 44 L80 30 L100 34 L130 22 L160 26 L200 12" stroke="#00c4ef" /><rect x="60" y="28" width="60" height="18" fill="rgba(0,196,239,.12)" stroke="#00c4ef" strokeWidth="1" /></svg></div><h3 className="t-h3">{t('هيكل السوق على عدة أطر', 'Market structure across multiple timeframes')}</h3><ul><li>{t('مناطق الطلب والعرض مع كسر الهيكل', 'Supply/demand zones with structure breaks')}</li><li>{t('تأكيد على إطار أعلى قبل الدخول', 'Higher-timeframe confirmation before entry')}</li><li>{t('مناسبة للاتجاهات الواضحة', 'Suited to clear trends')}</li></ul></div>
             <div className="card card-hover strat rv"><span className="badge" data-strategy="RETEST_MTF">RETEST_MTF</span><div className="mini"><svg viewBox="0 0 200 60"><path d="M0 44 L40 40 L70 20 L95 34 L110 30 L140 18 L170 24 L200 8" stroke="#a78bfa" /><line x1="60" x2="200" y1="33" y2="33" stroke="#a78bfa" strokeDasharray="3 3" /></svg></div><h3 className="t-h3">{t('إعادة اختبار المستوى المكسور', 'Retesting a broken level')}</h3><ul><li>{t('كسر مستوى ثم الرجوع له', 'A level breaks, then price returns to it')}</li><li>{t('دخول عند إعادة الاختبار بوقف قريب', 'Entry on the retest with a tight stop')}</li><li>{t('الإشارة لها صلاحية زمنية', 'The signal has a time validity window')}</li></ul></div>
@@ -344,6 +344,23 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══ FEATURES ══ */}
+      <section className="section" id="features" style={{ background: 'var(--surface)' }}>
+        <div className="container">
+          <div className="section-head rv"><div className="eyebrow">{t('المميزات', 'Features')}</div><h2 className="t-h1">{t('كل اللي يسويه البوت لك', 'Everything the bot does for you')}</h2></div>
+          <div className="feats">
+            <div className="card card-hover rv"><span>🎛️</span><h3 className="t-h3">{t('تحكم كامل من الموقع', 'Full control from the site')}</h3><p>{t('الرافعة، ونسبة كل صفقة، ونوع الهامش، وأقصى عدد صفقات. تغيرها من صفحة وحدة.', 'Leverage, trade size, margin mode and maximum open trades, all on one page.')}</p></div>
+            <div className="card card-hover rv"><span>👛</span><h3 className="t-h3">{t('محفظتك قدامك', 'Your wallet in view')}</h3><p>{t('رصيدك في بايننس، وأرباح البوت، وصفقاتك المفتوحة، من الموقع أو تلقرام.', 'Your Binance balance, bot profit and open trades, on the site or Telegram.')}</p></div>
+            <div className="card card-hover rv"><span>🛑</span><h3 className="t-h3">{t('إيقاف تلقائي للخسارة', 'Automatic loss stop')}</h3><p>{t('تحدد نسبة، وإذا وصلت خسارتك العائمة لها يقفل البوت صفقاته ويتوقف.', 'Set a limit. If your floating loss reaches it, the bot closes its trades and stops.')}</p></div>
+            <div className="card card-hover rv"><span>🚨</span><h3 className="t-h3">{t('تنبيه لو صفقتك ما تقفلت', 'Alert if a trade fails to close')}</h3><p>{t('إذا بايننس رفضت أمر الإقفال، يوصلك تنبيه فوري والبوت يعيد المحاولة.', 'If Binance rejects the closing order, you are alerted right away and the bot tries again.')}</p></div>
+            <div className="card card-hover rv"><span>📡</span><h3 className="t-h3">{t('متابعة حية لكل صفقة', 'Live tracking for every trade')}</h3><p>{t('تحت كل صفقة في القناة رسالة تتحدث بالسعر والربح والباقي للهدف.', 'Each trade in the channel has a message that updates with price, profit and distance to target.')}</p></div>
+            <div className="card card-hover rv"><span>✋</span><h3 className="t-h3">{t('أقفل صفقتك بضغطة', 'Close with one tap')}</h3><p>{t('تقفل أي صفقة، أو كل الصفقات، من الموقع أو تلقرام.', 'Close one trade or all of them from the site or Telegram.')}</p></div>
+            <div className="card card-hover rv"><span>🔐</span><h3 className="t-h3">{t('بدون صلاحية سحب', 'No withdrawal access')}</h3><p>{t('نرفض أي مفتاح يقدر يسحب فلوسك، ومفتاحك ينحفظ مشفّر.', 'We reject any key that can withdraw money, and your key is stored encrypted.')}</p></div>
+            <div className="card card-hover rv"><span>🤖</span><h3 className="t-h3">{t('دعم بالذكاء الاصطناعي 24 ساعة', 'AI support, 24 hours')}</h3><p>{t('يجاوب سؤالك ويشوف سبب المشكلة في حسابك، والمهندس يتدخل إذا احتجته.', 'Answers your question and checks what is wrong in your account. An engineer steps in when needed.')}</p></div>
+          </div>
+        </div>
+      </section>
+
       {/* ══ CHANNELS ══ */}
       <section className="section" id="channels">
         <div className="container">
@@ -368,10 +385,10 @@ export default function Home() {
               <div className="row mt-6"><Link className="btn btn-primary btn-lg" href="/register">{t('ابدأ التجربة المجانية', 'Start the free trial')}</Link><Link className="btn btn-ghost" href="/subscribe">{t('تفاصيل الاشتراك', 'Subscription details')}</Link></div>
             </div>
             <ul>
-              <li>{t('إشارات الفيوتشر والسبوت من الاستراتيجيات الثلاث', 'Futures and spot signals from all three strategies')}</li>
+              <li>{t('إشارات الفيوتشر والسبوت من كل الاستراتيجيات', 'Futures and spot signals from every strategy')}</li>
               <li>{t('تلقرام + الموقع + تطبيق الجوال', 'Telegram + website + mobile app')}</li>
               <li>{t('التداول الآلي على حسابك في Binance', 'Auto-trading on your own Binance account')}</li>
-              <li>{t('السكانر والشارت والتداول التجريبي ومتابعة العملات', 'Scanner, chart, paper trading, and coin tracking')}</li>
+              <li>{t('السكانر والشارت ومتابعة العملات', 'Scanner, chart, and coin tracking')}</li>
               <li>{t('الأكاديمية والمساعد الذكي وبناء التنبيهات المخصصة', 'Academy, AI assistant, and custom alert building')}</li>
               <li>{t('الإحصائيات الكاملة بما فيها الخسائر', 'Full statistics, losses included')}</li>
             </ul>
@@ -387,7 +404,7 @@ export default function Home() {
             <details><summary><span>{t('هل البوت يضمن ربح؟', 'Does the bot guarantee profit?')}</span><i>+</i></summary><p>{t('لا. ما فيه نظام يضمن ربح في التداول. اللي نضمنه إن كل إشارة لها وقف، وإن أرقام الأداء المعروضة حقيقية وتشمل الخسائر.', "No. No system can guarantee trading profit. What we do guarantee is that every signal has a stop, and the performance numbers shown are real and include losses.")}</p></details>
             <details><summary><span>{t('هل يقدر البوت يسحب من حسابي في Binance؟', 'Can the bot withdraw from my Binance account?')}</span><i>+</i></summary><p>{t('لا. مفتاح API يُنشأ بصلاحية تداول فقط، بدون صلاحية سحب. وتقدر تلغيه من Binance بأي وقت.', 'No. The API key is created trade-only, with no withdrawal permission, and you can revoke it from Binance at any time.')}</p></details>
             <details><summary><span>{t('كم إشارة باليوم؟', 'How many signals per day?')}</span><i>+</i></summary><p>{t('يعتمد على السوق. بعض الأيام تطلع إشارات قليلة أو لا تطلع، لأن الشروط صارمة. الجودة قبل العدد.', 'It depends on the market. Some days produce few signals or none, because the conditions are strict. Quality over quantity.')}</p></details>
-            <details><summary><span>{t('هل أحتاج خبرة؟', 'Do I need experience?')}</span><i>+</i></summary><p>{t('الإشارة تجيك كاملة بالدخول والهدف والوقف، والأكاديمية تشرح الأساسيات. والتداول التجريبي يخليك تتدرب بدون مخاطرة.', 'The signal arrives complete with entry, target and stop, and the academy covers the basics. Paper trading lets you practice risk-free.')}</p></details>
+            <details><summary><span>{t('هل أحتاج خبرة؟', 'Do I need experience?')}</span><i>+</i></summary><p>{t('الإشارة تجيك كاملة بالدخول والهدف والوقف، والأكاديمية تشرح الأساسيات.', 'The signal arrives complete with entry, target and stop, and the academy covers the basics.')}</p></details>
           </div>
           <div className="risk mt-8 rv"><b>{t('تنبيه:', 'Warning:')}</b><span>{t('التداول في العملات الرقمية ينطوي على مخاطر عالية وقد يؤدي لخسارة رأس المال. المحتوى هنا ليس نصيحة استثمارية. اقرأ', 'Crypto trading carries high risk and may lead to loss of capital. Nothing here is investment advice. Read the full')} <Link href="/risk-disclaimer" style={{ color: 'var(--cyan)' }}>{t('إخلاء المسؤولية', 'risk disclaimer')}</Link> {t('كاملاً.', '')}</span></div>
         </div>

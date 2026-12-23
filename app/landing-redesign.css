@@ -159,6 +159,16 @@ html{scroll-behavior:smooth}
 .landing-redesign .nav .links{display:flex;gap:var(--s-1);font-size:var(--fs-small)}
 .landing-redesign .nav .links a{padding:8px 12px;border-radius:var(--r-sm);color:var(--text-2)} .landing-redesign .nav .links a:hover, .landing-redesign .nav .links a.active{color:var(--text);background:var(--surface-2)}
 .landing-redesign .nav .actions{margin-inline-start:auto;display:flex;gap:var(--s-2);align-items:center}
+.landing-redesign .nav .brand{white-space:nowrap;flex:none}
+@media (max-width:1000px){.landing-redesign .nav .links{display:none}.landing-redesign .nav .container{gap:var(--s-2)}}
+@media (max-width:480px){.landing-redesign .nav .actions .btn-secondary{padding-inline:10px}.landing-redesign .nav .actions .btn-primary{display:none}}
+.landing-redesign .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4)}
+@media (max-width:1000px){.landing-redesign .feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.landing-redesign .feats{grid-template-columns:1fr}}
+.landing-redesign .feats .card{padding:20px}
+.landing-redesign .feats .card>span{font-size:26px;line-height:1}
+.landing-redesign .feats h3{margin:12px 0 6px}
+.landing-redesign .feats p{color:var(--text-2);font-size:14px;line-height:1.7}
 
 /* ---------- 11. Icons: never mirror charts/numbers, mirror only directional arrows ---------- */
 .landing-redesign [dir="rtl"] .icon-dir{transform:scaleX(-1)}

@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       disallow: [
-        '/dashboard', '/scanner', '/strategy-builder', '/paper-trading',
+        '/dashboard', '/scanner', 
         '/coin-tracker', '/ai-assistant', '/settings', '/admin', '/subscribe',
         '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/auth/tg',
       ],

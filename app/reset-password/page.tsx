@@ -82,7 +82,7 @@ export default function ResetPassword() {
       <div style={{ width: '100%', maxWidth: '440px', position: 'relative', zIndex: 1 }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '32px' }}>
-            <img src="/logo.png" alt="DevelBot" style={{ height: '96px', width: 'auto', display: 'block', borderRadius: '14px', background: '#fff', padding: '8px' }}/>
+            <img src="/logo-full.png" alt="DevelBot" style={{ height: '120px', width: 'auto', display: 'block', borderRadius: '24px' }}/>
           </Link>
           <h1 style={{ fontSize: 'var(--fs-h1)', fontWeight: 900, color: 'var(--text)', marginBottom: '8px' }}>{t('كلمة مرور جديدة', 'New password')}</h1>
           <p style={{ color: 'var(--muted)', fontSize: '15px' }}>{t('اختر كلمة مرور قوية', 'Choose a strong password')}</p>

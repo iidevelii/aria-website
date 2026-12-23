@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useLang, useAuth } from '../ClientShell'
 import { API_ORIGIN } from '../lib/api'
-import { isLiveEngine } from '../lib/engines'
+import { isLiveTrade } from '../lib/engines'
 
 export default function Stats() {
   const { t, lang } = useLang()
@@ -13,7 +13,7 @@ export default function Stats() {
   const [signals, setSignals] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [activeMonth, setActiveMonth] = useState('')
+  const [activeMonth, setActiveMonth] = useState('ALL')
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'WIN' | 'LOSS'>('ALL')
 
   useEffect(() => {
@@ -28,8 +28,8 @@ export default function Stats() {
 
   // تجميع الصفقات حسب الشهر
   const months: Record<string, any[]> = {}
-  const hasDev = signals.some(s => !isLiveEngine(s.engine))
-  signals.filter(s => isLiveEngine(s.engine) === (period === 'LIVE') && (market === 'ALL' || (s.market || 'FUTURES') === market)).forEach(s => {
+  const hasDev = signals.some(s => !isLiveTrade(s))
+  signals.filter(s => isLiveTrade(s) === (period === 'LIVE') && (market === 'ALL' || (s.market || 'FUTURES') === market)).forEach(s => {
     const date = new Date(s.created_at)
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
     if (!months[key]) months[key] = []
@@ -37,8 +37,9 @@ export default function Stats() {
   })
 
   const monthKeys = Object.keys(months).sort().reverse()
-  const currentMonth = (months[activeMonth] ? activeMonth : monthKeys[0]) || ''
-  const currentSignals = months[currentMonth] || []
+  // الافتراضي: مجموع كل الأشهر
+  const currentMonth = months[activeMonth] ? activeMonth : 'ALL'
+  const currentSignals = currentMonth === 'ALL' ? monthKeys.flatMap(k => months[k]) : months[currentMonth]
 
   const wins = currentSignals.filter(s => s.status === 'WIN')
   const losses = currentSignals.filter(s => s.status === 'LOSS')
@@ -60,7 +61,7 @@ export default function Stats() {
   }
 
   const monthName = (key: string) => {
-    if (!key) return ''
+    if (key === 'ALL') return t('كل الأشهر', 'All months')
     const [year, month] = key.split('-')
     const namesAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
     const namesEn = ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -90,7 +91,7 @@ export default function Stats() {
           <div>
             <h1 style={{ fontSize: '28px', fontWeight: 900, marginBottom: '4px' }}>{t('📊 إحصائيات الصفقات', '📊 Trade Statistics')}</h1>
             <p style={{ color: 'var(--muted)', fontSize: '14px' }}>{period === 'LIVE'
-              ? t('صفقات البوت الحالي، الرابحة والخاسرة. نسبة الفيوتشر محسوبة بالرافعة. لغير المشتركين تظهر الصفقة بعد 24 ساعة من إغلاقها.', 'Trades from the current bot, wins and losses. Futures percentages include leverage. Non-subscribers see a trade 24 hours after it closes.')
+              ? t('كل صفقات الاستراتيجيات المفعّلة الآن، الرابحة والخاسرة. نسبة الفيوتشر محسوبة بالرافعة. لغير المشتركين تظهر الصفقة بعد 24 ساعة من إغلاقها.', 'Every trade from the strategies running now, wins and losses. Futures percentages include leverage. Non-subscribers see a trade 24 hours after it closes.')
               : t('صفقات استراتيجيات قديمة موقوفة من فترة تطوير البوت.', 'Trades from retired strategies during the development period.')}</p>
           </div>
           <Link href={user ? '/dashboard' : '/'} style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none', padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>{user ? t('← الداشبورد', '← Dashboard') : t('← الرئيسية', '← Home')}</Link>
@@ -111,7 +112,7 @@ export default function Stats() {
 
         {/* Months Tabs */}
         <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', overflowX: 'auto', paddingBottom: '4px' }}>
-          {monthKeys.map(key => (
+          {['ALL', ...monthKeys].map(key => (
             <button key={key} onClick={() => setActiveMonth(key)} style={{ padding: '8px 20px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', border: 'none', fontFamily: 'inherit', whiteSpace: 'nowrap', background: currentMonth === key ? 'var(--cyan)' : 'var(--surface-2)', color: currentMonth === key ? '#000' : 'var(--muted)', transition: 'all 0.2s' }}>
               {monthName(key)}
             </button>
@@ -121,7 +122,7 @@ export default function Stats() {
         {/* Monthly Summary */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '12px', marginBottom: '24px' }}>
           {[
-            { label: t('الصفقات', 'Trades'), value: currentSignals.length, color: 'var(--text)' },
+            { label: t('الصفقات', 'Trades'), value: closed + open.length, color: 'var(--text)' },
             { label: t('رابحة', 'Wins'), value: wins.length, color: 'var(--green)' },
             { label: t('خاسرة', 'Losses'), value: losses.length, color: 'var(--red)' },
             { label: t('مفتوحة', 'Open'), value: open.length, color: 'var(--yellow)' },

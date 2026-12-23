@@ -22,7 +22,6 @@ const CATS: Cat[] = [
       { q: ['كم مرة يفحص البوت السوق؟', 'How often does the bot scan the market?'], a: ['كل 15 دقيقة يفحص البوت أكثر من 100 عملة على Binance عبر عدة أطر زمنية.', 'Every 15 minutes the bot scans 100+ coins on Binance across multiple timeframes.'] },
       { q: ['وش الفرق بين إشارات السبوت والفيوتشر؟', "What's the difference between Spot and Futures signals?"], a: ['السبوت شراء مباشر بدون رافعة، مناسب للمدى الأطول. الفيوتشر يدعم LONG وSHORT برافعة ديناميكية، وأعلى في التردد والمخاطر.', 'Spot is a direct purchase with no leverage, suited for longer horizons. Futures supports LONG and SHORT with dynamic leverage, and carries higher frequency and risk.'] },
       { q: ['أقدر أستبعد عملة معينة من إشاراتي؟', 'Can I exclude a specific coin from my signals?'], a: ['نعم، من صفحة الإعدادات أضف أي عملة لقائمة الاستبعاد الشخصية ولن تصلك إشاراتها، بينما باقي المشتركين يستلمونها عادي.', 'Yes, from the Settings page, add any coin to your personal exclusion list and you\'ll stop receiving its signals, while other subscribers still get them normally.'] },
-      { q: ['أقدر أبني شروط فحص خاصة فيني؟', 'Can I build my own custom scan conditions?'], a: ['نعم، عبر "منشئ الاستراتيجيات" تقدر تركّب شروطك الخاصة (RSI, MACD, ADX, Score...) وتفعّلها كتنبيه على الموقع أو تلقرام.', 'Yes, through the Strategy Builder you can combine your own conditions (RSI, MACD, ADX, Score...) and activate them as an alert on the website or Telegram.'] },
     ],
   },
   {
@@ -30,7 +29,6 @@ const CATS: Cat[] = [
     items: [
       { q: ['هل النتائج مضمونة؟', 'Are the results guaranteed?'], a: ['لا. الأرقام المعروضة (باك تست أو حية) لأغراض تحليلية وتعليمية فقط، ولا يوجد أي ضمان للربح. راجع', 'No. The figures shown (backtest or live) are for analytical and educational purposes only, and there is no guarantee of profit. See our'] },
       { q: ['وش الفرق بين الباك تست والصفقات الحية؟', 'What is the difference between backtesting and live trades?'], a: ['الباك تست محاكاة على بيانات تاريخية بنفس إعدادات البوت الحي، بدون احتساب الرسوم أو الانزلاق السعري. الصفقات الحية هي الإشارات الفعلية التي يرسلها البوت يومياً.', 'Backtesting is a simulation on historical data using the exact live bot settings, without accounting for fees or slippage. Live trades are the actual signals the bot sends daily.'] },
-      { q: ['وش المحفظة التجريبية (Paper Trading)؟', 'What is the Paper Trading portfolio?'], a: ['رصيد افتراضي بالكامل لتجربة استراتيجيتك بأسعار حية بدون أي مخاطرة مالية فعلية.', 'A fully virtual balance to test your strategy with live prices without any real financial risk.'] },
     ],
   },
   {

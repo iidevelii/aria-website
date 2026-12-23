@@ -48,7 +48,7 @@ export default function Register() {
 
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '32px' }}>
-            <img src="/logo.png" alt="DevelBot" style={{ height: '96px', width: 'auto', display: 'block', borderRadius: '14px', background: '#fff', padding: '8px' }}/>
+            <img src="/logo-full.png" alt="DevelBot" style={{ height: '120px', width: 'auto', display: 'block', borderRadius: '24px' }}/>
           </Link>
 
           <div className="badge" style={{ marginBottom: '20px' }}>

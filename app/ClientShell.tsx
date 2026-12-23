@@ -24,17 +24,17 @@ type LangCtx = { lang: 'ar' | 'en'; setLang: (l: 'ar' | 'en') => void; t: (ar: s
 const LanguageContext = createContext<LangCtx>({ lang: 'ar', setLang: () => {}, t: (ar) => ar })
 export const useLang = () => useContext(LanguageContext)
 
-const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/auth/tg', '/backtest-results', '/academy', '/features', '/faq', '/about', '/contact', '/privacy', '/terms', '/risk-disclaimer', '/stats', '/subscribe', '/binance-guide']
+const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/activate', '/auth/tg', '/academy', '/features', '/faq', '/about', '/contact', '/privacy', '/terms', '/risk-disclaimer', '/stats', '/subscribe', '/binance-guide']
 // صفحات "standalone" — تُفتح كنافذة منبثقة مستقلة (window.open) وعندها هيدر خاص فيها،
 // فما نبي القائمة الجانبية/التيكر/الهيدر العام يتكرر فوقها
+// عامة للزائر، لكن المشترك يشوفها من داخل لوحته مع القائمة الجانبية
+const PUBLIC_IN_APP = ['/stats', '/subscribe', '/binance-guide']
 const STANDALONE = ['/chart']
 
 // ── SVG Icons ─────────────────────────────────────────────
 const Icons = {
   dashboard: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
   scanner:   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
-  strategy:  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
-  paper:     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
   tracker:   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>,
   ai:        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>,
   api:       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
@@ -90,29 +90,25 @@ function TickerBar() {
 }
 
 // ── Nav Config ────────────────────────────────────────────
-// مجمّعة بأقسام (التداول/الأداء/الأدوات/الحساب) بدل قائمة مسطّحة واحدة --
+// اللي يخص العميل أولاً (حسابي)، بعدها الأدوات والإعدادات بدل قائمة مسطّحة واحدة --
 // 13 عنصر بقائمة وحدة بدون تقسيم كان صعب المسح البصري السريع.
 const NAV_GROUPS: { group: [string, string]; items: { href: string; label: string; labelEn: string; icon: React.ReactNode }[] }[] = [
-  { group: ['التداول', 'Trading'], items: [
-    { href:'/dashboard',        label:'الداشبورد',       labelEn:'Dashboard',       icon:Icons.dashboard },
-    { href:'/scanner',          label:'السكانر',         labelEn:'Scanner',         icon:Icons.scanner },
-    { href:'/strategy-builder', label:'ستراتيجي',        labelEn:'Strategy',        icon:Icons.strategy },
-    { href:'/paper-trading',    label:'التداول',          labelEn:'Paper Trading',   icon:Icons.paper },
-    { href:'/coin-tracker',     label:'تتبع العملات',    labelEn:'Coin Tracker',    icon:Icons.tracker },
-    { href:'/us-market',        label:'السوق الأمريكي',  labelEn:'US Market',       icon:Icons.usMarket },
-    { href:'/exchange-link',    label:'التداول الآلي',   labelEn:'Auto-Trade',      icon:Icons.autoTrade },
-  ]},
-  { group: ['الأداء', 'Performance'], items: [
-    { href:'/backtest-results', label:'نتائج الباك تست', labelEn:'Backtest Results',icon:Icons.backtest },
+  { group: ['حسابي', 'My account'], items: [
+    { href:'/dashboard',        label:'محفظتي ولوحة التحكم', labelEn:'My wallet & controls', icon:Icons.dashboard },
+    { href:'/exchange-link',    label:'ربط حسابي',       labelEn:'Link my account', icon:Icons.autoTrade },
+    { href:'/stats',            label:'نتائج البوت',     labelEn:'Bot results',     icon:Icons.backtest },
+    { href:'/subscribe',        label:'اشتراكي',         labelEn:'My subscription', icon:Icons.subscribe },
   ]},
   { group: ['الأدوات', 'Tools'], items: [
+    { href:'/binance-guide',    label:'شرح Binance',     labelEn:'Binance Guide',   icon:Icons.bank },
+    { href:'/scanner',          label:'السكانر',         labelEn:'Scanner',         icon:Icons.scanner },
+    { href:'/coin-tracker',     label:'تتبع العملات',    labelEn:'Coin Tracker',    icon:Icons.tracker },
     { href:'/ai-assistant',     label:'مساعد AI',        labelEn:'AI Assistant',    icon:Icons.ai },
     { href:'/academy',          label:'الأكاديمية',      labelEn:'Academy',         icon:Icons.academy },
-    { href:'/binance-guide',    label:'شرح Binance',     labelEn:'Binance Guide',   icon:Icons.bank },
   ]},
-  { group: ['الحساب', 'Account'], items: [
-    { href:'/subscribe',        label:'اشتراك',          labelEn:'Subscribe',       icon:Icons.subscribe },
+  { group: ['الإعدادات', 'Settings'], items: [
     { href:'/settings',         label:'الإعدادات',       labelEn:'Settings',        icon:Icons.settings },
+    { href:'/us-market',        label:'السوق الأمريكي',  labelEn:'US Market',       icon:Icons.usMarket },
   ]},
 ]
 const NAV = NAV_GROUPS.flatMap(g => g.items)
@@ -121,8 +117,6 @@ const NAV = NAV_GROUPS.flatMap(g => g.items)
 const PAGE_HELP: Record<string,{title:[string,string];sections:{icon:string;heading:[string,string];body:[string,string]}[]}> = {
   '/dashboard':        {title:['دليل الداشبورد','Dashboard Guide'],sections:[{icon:'📡',heading:['الإشارات النشطة','Active Signals'],body:['آخر إشارات الشراء والبيع من البوت مع سعر الدخول، الهدف، ووقف الخسارة.','The bot\'s latest buy/sell signals with entry price, target, and stop loss.']},{icon:'📊',heading:['الإحصائيات','Statistics'],body:['معدل الربح (Win Rate) وعامل الربح (Profit Factor) من جميع الصفقات المغلقة.','Win Rate and Profit Factor computed from all closed trades.']},{icon:'🎯',heading:['نوع الإشارة','Signal Type'],body:['SPOT = تداول فوري. FUTURES = عقود آجلة مع رافعة.','SPOT = instant trading. FUTURES = leveraged contracts.']}]},
   '/scanner':          {title:['دليل السكانر','Scanner Guide'],sections:[{icon:'🔍',heading:['كيف يعمل','How it works'],body:['يفحص عشرات العملات ويحسب RSI وMACD وADX وSupertrend ويعطي score من -100 إلى +100.','Scans dozens of coins, computes RSI/MACD/ADX/Supertrend, and gives a score from -100 to +100.']},{icon:'📈',heading:['Score','Score'],body:['+60 وأكثر = شراء قوي. -60 وأقل = بيع قوي.','+60 or higher = strong buy. -60 or lower = strong sell.']},{icon:'💥',heading:['Pump & Dump','Pump & Dump'],body:['حجم أكثر من 3× المعدل مع تغير سعر أكبر من 3%.','Volume over 3× average with a price move greater than 3%.']}]},
-  '/strategy-builder': {title:['دليل منشئ الاستراتيجيات','Strategy Builder Guide'],sections:[{icon:'⚙️',heading:['بناء الشروط','Building conditions'],body:['اختر مؤشراً ثم حدد الشرط (أكبر من، أصغر من، بين قيمتين).','Pick an indicator, then set the condition (greater than, less than, between two values).']},{icon:'🔗',heading:['AND vs OR','AND vs OR'],body:['AND = جميع الشروط. OR = شرط واحد يكفي.','AND = all conditions must match. OR = one condition is enough.']},{icon:'▶',heading:['التشغيل','Running it'],body:['اضغط "ابدأ المسح" لفحص جميع العملات.','Click "Start Scan" to check every coin.']}]},
-  '/paper-trading':    {title:['دليل محفظة التداول','Paper Trading Guide'],sections:[{icon:'💰',heading:['الرصيد','Balance'],body:['محفظة تداول تجريبية (محاكاة)، ابدأ برصيد افتراضي وجرّب استراتيجياتك بدون مخاطرة حقيقية.','A simulated trading portfolio: start with a virtual balance and test your strategies with no real risk.']},{icon:'📋',heading:['فتح صفقة','Opening a trade'],body:['اختر العملة، الاتجاه (LONG/SHORT)، الرافعة (1-20×)، والحجم.','Pick the coin, direction (LONG/SHORT), leverage (1-20×), and size.']},{icon:'⏱',heading:['التحديث','Updates'],body:['الأسعار تتحدث كل 15 ثانية، وتُغلق الصفقات تلقائياً عند TP/SL.','Prices refresh every 15 seconds; trades close automatically at TP/SL.']}]},
   '/coin-tracker':     {title:['دليل تتبع العملات','Coin Tracker Guide'],sections:[{icon:'🔔',heading:['إنشاء تنبيه','Creating an alert'],body:['أضف عملة وحدد نوع التنبيه: السعر فوق/تحت قيمة، أو نسبة تغير 24h.','Add a coin and set the alert type: price above/below a value, or 24h change percentage.']},{icon:'⚡',heading:['التشغيل','How it runs'],body:['يُفحص التنبيه كل 30 ثانية.','Alerts are checked every 30 seconds.']},{icon:'📋',heading:['التبويبات','Tabs'],body:['النشطة: لم تتحقق. المُشغَّلة: تحققت.','Active: not yet triggered. Triggered: already fired.']}]},
   '/ai-assistant':     {title:['دليل المساعد الذكي','AI Assistant Guide'],sections:[{icon:'🤖',heading:['ما يستطيع فعله','What it can do'],body:['شرح المؤشرات، تفسير الإشارات، نصائح إدارة المخاطر.','Explaining indicators, interpreting signals, and risk-management tips.']},{icon:'⚠️',heading:['تنبيه','Notice'],body:['تحليل تعليمي فقط، ليس نصيحة مالية.','Educational analysis only, not financial advice.']}]},
   '/api-docs':         {title:['دليل API','API Guide'],sections:[{icon:'🔗',heading:['Base URL','Base URL'],body:[`جميع الطلبات ترسل لـ ${API}`,`All requests are sent to ${API}`]},{icon:'📋',heading:['الصيغة','Format'],body:['Content-Type: application/json','Content-Type: application/json']}]},
@@ -177,7 +171,7 @@ function Sidebar({theme,toggleTheme,user,pathname,helpOpen,setHelpOpen,collapsed
     fetch(`${API}/logout`,{method:'POST',credentials:'include'}).catch(()=>{})
     localStorage.removeItem('token');localStorage.removeItem('user_id');window.location.href='/'
   }
-  const isApp = !PUBLIC.includes(pathname)
+  const isApp = !PUBLIC.includes(pathname) || (!!user && PUBLIC_IN_APP.includes(pathname))
   if (!isApp) return null
 
   // على الجوال: القائمة دائماً بعرضها الكامل، تنسحب من الشاشة بدل ما تُطوى لأيقونات
@@ -199,14 +193,12 @@ function Sidebar({theme,toggleTheme,user,pathname,helpOpen,setHelpOpen,collapsed
       }}>
         {/* Logo — يرجّع للصفحة الرئيسية */}
         <Link href="/" title={t('الصفحة الرئيسية','Homepage')} onClick={()=>setMobileOpen(false)} style={{padding: collapsedEff?'14px 0':'14px 16px', display:'flex', alignItems:'center', gap:'10px', borderBottom:'1px solid var(--border)', justifyContent: collapsedEff?'center':'flex-start', textDecoration:'none'}}>
-          <img src="/logo.png" alt="DevelBot" style={{height:44,width:'auto',display:'block',borderRadius:'9px',background:'#fff',padding:'4px',flexShrink:0}}/>
+          <img src="/logo-mark.png" alt="DevelBot" style={{height:44,width:'auto',display:'block',borderRadius:'9px',flexShrink:0}}/>
         </Link>
 
-        {/* Nav — مجمّعة بأقسام (التداول/الأداء/الأدوات/الحساب) */}
+        {/* Nav — اللي يخص العميل أولاً (حسابي)، بعدها الأدوات والإعدادات */}
         <nav style={{flex:1,padding:'8px 6px',display:'flex',flexDirection:'column',gap:'2px',overflowY:'auto'}}>
           {NAV_GROUPS.map(({group, items}) => {
-            const visible = items.filter(l => l.href !== '/paper-trading' || user?.is_admin)
-            if (!visible.length) return null
             return (
               <div key={group[0]}>
                 {!collapsedEff && (
@@ -214,7 +206,7 @@ function Sidebar({theme,toggleTheme,user,pathname,helpOpen,setHelpOpen,collapsed
                     {t(group[0], group[1])}
                   </div>
                 )}
-                {visible.map(l=>{
+                {items.map(l=>{
                   const active=pathname===l.href
                   return (
                     <Link key={l.href} href={l.href} onClick={()=>setMobileOpen(false)} title={collapsedEff?t(l.label,l.labelEn):undefined} style={{
@@ -312,11 +304,11 @@ function Sidebar({theme,toggleTheme,user,pathname,helpOpen,setHelpOpen,collapsed
 function TopBar({pathname,user,isMobile,onMenuClick}:{pathname:string;user:User|null;isMobile:boolean;onMenuClick:()=>void}) {
   const { t } = useLang()
   const pageNames: Record<string,[string,string]> = {
-    '/dashboard':['الداشبورد','Dashboard'],'/binance-guide':['شرح Binance','Binance Guide'],'/scanner':['السكانر','Scanner'],'/strategy-builder':['منشئ الاستراتيجيات','Strategy Builder'],
-    '/paper-trading':['التداول التجريبي','Paper Trading'],'/coin-tracker':['تتبع العملات','Coin Tracker'],'/ai-assistant':['مساعد AI','AI Assistant'],
+    '/dashboard':['محفظتي ولوحة التحكم','My wallet & controls'],'/binance-guide':['شرح Binance','Binance Guide'],'/scanner':['السكانر','Scanner'],
+    '/coin-tracker':['تتبع العملات','Coin Tracker'],'/ai-assistant':['مساعد AI','AI Assistant'],
     '/academy':['الأكاديمية','Academy'], '/us-market':['السوق الأمريكي','US Market'],
-    '/api-docs':['توثيق API','API Docs'],'/subscribe':['الاشتراك','Subscribe'],'/backtest-results':['نتائج الباك تست','Backtest Results'],
-    '/settings':['الإعدادات','Settings'],'/exchange-link':['التداول الآلي','Auto-Trade'],
+    '/api-docs':['توثيق API','API Docs'],'/subscribe':['الاشتراك','Subscribe'],'/stats':['نتائج البوت','Bot results'],
+    '/settings':['الإعدادات','Settings'],'/exchange-link':['ربط حسابي','Link my account'],
   }
   const name=pageNames[pathname]
   if(!name && !isMobile) return null
@@ -406,7 +398,7 @@ export default function ClientShell({children}:{children:React.ReactNode}) {
     setTheme(next); localStorage.setItem('theme',next); document.documentElement.setAttribute('data-theme',next)
   }
 
-  const isApp=!PUBLIC.includes(pathname)
+  const isApp=!PUBLIC.includes(pathname)||(!!user&&PUBLIC_IN_APP.includes(pathname))
   const isStandalone=STANDALONE.includes(pathname)
   const sideW=collapsed?58:220
 
@@ -447,7 +439,7 @@ export default function ClientShell({children}:{children:React.ReactNode}) {
           {!isApp && pathname !== '/' && (
             <header style={{padding:'0 24px',height:'60px',display:'flex',alignItems:'center',justifyContent:'space-between',borderBottom:'1px solid var(--border)',background:'var(--surface)'}}>
               <Link href="/" title="الصفحة الرئيسية" style={{display:'flex',alignItems:'center',gap:'10px',textDecoration:'none',color:'var(--text)'}}>
-                <img src="/logo.png" alt="DevelBot" style={{height:34,width:'auto',display:'block',borderRadius:'8px',background:'#fff',padding:'3px',flexShrink:0}}/>
+                <img src="/logo-mark.png" alt="DevelBot" style={{height:34,width:'auto',display:'block',borderRadius:'8px',flexShrink:0}}/>
               </Link>
               <div style={{display:'flex',gap:'8px',alignItems:'center'}}>
                 <button onClick={()=>setLang(lang==='ar'?'en':'ar')} title="Language / اللغة" style={{minWidth:'32px',height:'32px',padding:'0 8px',borderRadius:'8px',border:'1px solid var(--border)',background:'transparent',cursor:'pointer',color:'var(--muted)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'12px',fontWeight:700,fontFamily:'inherit'}}>

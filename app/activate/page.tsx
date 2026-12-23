@@ -99,7 +99,7 @@ export default function ActivatePage() {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '32px' }}>
-            <img src="/logo.png" alt="DevelBot" style={{ height: '80px', width: 'auto', display: 'block', borderRadius: '14px', background: '#fff', padding: '8px' }}/>
+            <img src="/logo-full.png" alt="DevelBot" style={{ height: '120px', width: 'auto', display: 'block', borderRadius: '24px' }}/>
           </Link>
           <h1 style={{ fontSize: 'var(--fs-h1)', fontWeight: 900, marginBottom: '8px', color: 'var(--text)' }}>
             {t('تفعيل الحساب', 'Activate Account')}

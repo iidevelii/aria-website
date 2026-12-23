@@ -13,21 +13,21 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   icons: {
     icon: '/favicon.ico',
-    apple: '/logo.png',
+    apple: '/apple-icon.png',
   },
   openGraph: {
     type: 'website',
     siteName: 'DevelBot',
     title: TITLE,
     description: 'إشارات كريبتو + بوت تلقرام، Spot وFutures، إشارات عالية الجودة فوراً مع الدخول والهدف والوقف.',
-    images: ['/logo.png'],
+    images: ['/logo-full.png'],
     url: SITE_URL,
   },
   twitter: {
     card: 'summary',
     title: TITLE,
     description: 'إشارات كريبتو + بوت تلقرام، Spot وFutures، إشارات عالية الجودة فوراً.',
-    images: ['/logo.png'],
+    images: ['/logo-full.png'],
   },
 }
 
