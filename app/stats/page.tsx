@@ -92,7 +92,7 @@ export default function Stats() {
             <h1 style={{ fontSize: '28px', fontWeight: 900, marginBottom: '4px' }}>{t('📊 إحصائيات الصفقات', '📊 Trade Statistics')}</h1>
             <p style={{ color: 'var(--muted)', fontSize: '14px' }}>{period === 'LIVE'
               ? t('كل صفقات الاستراتيجيات المفعّلة الآن، الرابحة والخاسرة. نسبة الفيوتشر محسوبة بالرافعة. لغير المشتركين تظهر الصفقة بعد 24 ساعة من إغلاقها.', 'Every trade from the strategies running now, wins and losses. Futures percentages include leverage. Non-subscribers see a trade 24 hours after it closes.')
-              : t('صفقات استراتيجيات قديمة موقوفة من فترة تطوير البوت.', 'Trades from retired strategies during the development period.')}</p>
+              : t('صفقات الاستراتيجيات اللي أوقفناها، الرابحة والخاسرة.', 'Trades from strategies we have stopped, wins and losses.')}</p>
           </div>
           <Link href={user ? '/dashboard' : '/'} style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none', padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>{user ? t('← الداشبورد', '← Dashboard') : t('← الرئيسية', '← Home')}</Link>
         </div>
@@ -105,7 +105,7 @@ export default function Stats() {
           ))}
           {hasDev && (
             <button onClick={() => setPeriod(period === 'LIVE' ? 'DEV' : 'LIVE')} style={{ padding: '8px 18px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', border: '1px dashed var(--border)', background: 'transparent', color: 'var(--muted)' }}>
-              {period === 'LIVE' ? t('نتائج فترة التطوير', 'Development-period results') : t('← البوت الحالي', '← Current bot')}
+              {period === 'LIVE' ? t('استراتيجيات موقوفة', 'Stopped strategies') : t('← البوت الحالي', '← Current bot')}
             </button>
           )}
         </div>

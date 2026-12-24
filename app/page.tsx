@@ -220,8 +220,8 @@ export default function Home() {
               <span className="l"><span>{t('بما فيها الخسائر.', 'including the losses.')}</span></span>
             </h1>
             <p className="lead">{t(
-              'DevelBot يفحص مئات أزواج Binance في الفيوتشر والسبوت بأربع استراتيجيات مُختبرة، ويرسل لك الدخول والهدف والوقف مع الشارت خلال ثوانٍ. ولو تبي، ينفّذ الصفقة على حسابك بنفسه.',
-              'DevelBot scans hundreds of Binance futures and spot pairs with four tested strategies, and sends you entry, target, and stop with a chart in seconds. If you want, it can execute the trade on your own account.'
+              'DevelBot يفحص مئات أزواج Binance في الفيوتشر والسبوت بثلاث استراتيجيات مُختبرة، ويرسل لك الدخول والهدف والوقف مع الشارت خلال ثوانٍ. ولو تبي، ينفّذ الصفقة على حسابك بنفسه.',
+              'DevelBot scans hundreds of Binance futures and spot pairs with three tested strategies, and sends you entry, target, and stop with a chart in seconds. If you want, it can execute the trade on your own account.'
             )}</p>
             <div className="ctas">
               <Link className="btn btn-primary btn-lg" href="/register">{t('ابدأ 14 يوم مجاناً', 'Start 14 days free')}</Link>
@@ -229,7 +229,7 @@ export default function Home() {
             </div>
             <div className="proof">
               <div><b data-count={pairsCount || 0}>0</b><small>{t('زوج فيوتشر مراقَب', 'Futures pairs monitored')}</small></div>
-              <div><b>4</b><small>{t('استراتيجيات مُختبرة', 'Tested strategies')}</small></div>
+              <div><b>3</b><small>{t('استراتيجيات مُختبرة', 'Tested strategies')}</small></div>
               <div><b data-text="24/7">24/7</b><small>{t('فحص بدون توقف', 'Non-stop scanning')}</small></div>
             </div>
           </div>
