@@ -39,6 +39,7 @@ type PerformanceResponse = {
 // شكل استجابة GET /v1/owner-portfolio (main.py) -- محاكاة شفافة، مو رصيد حي.
 type OwnerPortfolio = {
   is_simulation: true
+  fees_included?: boolean
   start_total: number; start_spot: number; start_futures: number
   now_total: number; now_spot: number; now_futures: number
   trades_spot: number; trades_futures: number
@@ -662,6 +663,7 @@ export default function Dashboard() {
                   {op.first_trade_date && (
                     <div style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '16px' }}>
                       {fmtDateOnly(op.first_trade_date)} — {today}
+                      {op.fees_included && <> · {t('بعد خصم رسوم بايننس', 'after Binance fees')}</>}
                     </div>
                   )}
 
