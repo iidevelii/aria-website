@@ -658,12 +658,11 @@ export default function Dashboard() {
                 <div className="card" style={{ padding: '20px', marginBottom: '16px', position: 'relative', overflow: 'hidden' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                     <span style={{ fontSize: '18px' }}>💼</span>
-                    <span style={{ fontWeight: 900, fontSize: '15px' }}>{t('محاكاة: كل صفقات البوت برأس مال $10,000', 'Simulation: every bot trade from $10,000')}</span>
+                    <span style={{ fontWeight: 900, fontSize: '15px' }}>{t('لو دخلت كل صفقات البوت برأس مال $10,000', 'If you took every bot trade from $10,000')}</span>
                   </div>
                   {op.first_trade_date && (
                     <div style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '16px' }}>
                       {fmtDateOnly(op.first_trade_date)} — {today}
-                      {op.fees_included && <> · {t('بعد خصم رسوم بايننس', 'after Binance fees')}</>}
                     </div>
                   )}
 
