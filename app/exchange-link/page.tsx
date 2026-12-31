@@ -423,6 +423,7 @@ export default function ExchangeLinkPage() {
                           </button>
                         </div>
                       )}
+                      {s.risk_mode === 'FIXED_USD' && <Hint>{t('هذا حجم الصفقة الكامل. بالفيوتشر المخصوم من رصيدك = المبلغ ÷ الرافعة (مثال: 150 برافعة 5 = 30). تبي ينخصم 150؟ اكتب 750.', 'This is the full trade size. In futures the margin taken from your balance = amount ÷ leverage (e.g. 150 at 5x = 30). To have 150 taken, enter 750.')}</Hint>}
 
                       <GroupTitle>{t('إعدادات الفيوتشر', 'Futures settings')}</GroupTitle>
 

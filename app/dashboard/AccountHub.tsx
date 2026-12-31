@@ -370,6 +370,7 @@ export default function AccountHub() {
                   <input id="fx" type="number" min={1} max={100000} dir="ltr" value={fixed || cred.risk_amount_usd || ''} onChange={e => setFixed(e.target.value)} />
                   <button className="hub-btn pri">{t('حفظ', 'Save')}</button>
                 </div>
+                <div className="hub-mut">{t('هذا حجم الصفقة الكامل. بالفيوتشر المخصوم من رصيدك = المبلغ ÷ الرافعة (مثال: 150 برافعة 5 = 30). تبي ينخصم 150؟ اكتب 750.', 'This is the full trade size. In futures the margin taken from your balance = amount ÷ leverage (e.g. 150 at 5x = 30). To have 150 taken, enter 750.')}</div>
               </form>
             )}
             <div className="hub-field">
